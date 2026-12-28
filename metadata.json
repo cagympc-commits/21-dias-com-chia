@@ -1,0 +1,6 @@
+{
+  "name": "21 Dias com Chia",
+  "description": "Avaliação personalizada em 10 etapas para homens e mulheres que querem eliminar inchaço, controlar a fome e secar em 21 dias com o protocolo estratégico de chia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
