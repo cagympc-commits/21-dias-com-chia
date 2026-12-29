@@ -98,67 +98,111 @@ export function ResultsView({ diagnosis }: ResultsViewProps) {
 
       {/* Projection Chart & Primary Blocker */}
       <section id="projecao" className="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-7 bg-white border border-[#D6DFD2] rounded-xl p-6 sm:p-8 flex flex-col gap-5">
-            <div>
-              <p className="text-xs font-medium text-[#1B7A43] mb-1">Curva estimada em 21 dias</p>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#11261B]">
-                A diferença entre seguir um protocolo e continuar no improviso
-              </h2>
+        {(() => {
+          const stackUnderChart = diagnosis.blockers.length >= 3;
+          const hasSleep = Boolean(diagnosis.sleepInsight);
+          const hasBowel = Boolean(diagnosis.bowelInsight);
+          const insightCount = (hasSleep ? 1 : 0) + (hasBowel ? 1 : 0) + 1;
+          const rowColsClass =
+            insightCount === 3
+              ? 'md:grid-cols-3'
+              : insightCount === 2
+              ? 'md:grid-cols-2'
+              : 'md:grid-cols-1';
+
+          const sleepCard = hasSleep ? (
+            <div className="bg-white border border-[#D6DFD2] rounded-xl p-6 h-full">
+              <p className="text-xs font-semibold text-[#1B7A43] mb-1.5">Leitura do seu sono</p>
+              <p className="text-sm text-[#11261B] leading-relaxed">{diagnosis.sleepInsight}</p>
             </div>
-            <ProjectionChart points={diagnosis.projection} targetWeight={diagnosis.targetWeight} />
-          </div>
+          ) : null;
 
-          <div className="lg:col-span-5 flex flex-col gap-6">
-            <div className="bg-[#11261B] text-[#F6F8F4] rounded-xl p-6 sm:p-8 flex-1">
-              <p className="text-xs font-medium text-[#7AD39B] mb-2">
-                {diagnosis.blockers.length > 1
-                  ? `Seus ${diagnosis.blockers.length} maiores freios hoje`
-                  : 'Seu maior freio hoje'}
-              </p>
-
-              <div className="space-y-5">
-                {diagnosis.blockers.map((blocker, idx) => (
-                  <div
-                    key={blocker.key}
-                    className={idx > 0 ? 'pt-4 border-t border-white/15' : ''}
-                  >
-                    <h2 className="font-display text-2xl sm:text-3xl font-bold text-white mb-2 leading-tight">
-                      {blocker.title}
-                    </h2>
-                    <p className="text-sm text-[#D3DDD6] leading-relaxed">{blocker.copy}</p>
-                  </div>
-                ))}
-              </div>
-
-              <p className="text-sm text-[#7AD39B] leading-relaxed pt-4 mt-5 border-t border-white/15">
-                {diagnosis.hydrationAlert}
-              </p>
+          const bowelCard = hasBowel ? (
+            <div className="bg-white border border-[#D6DFD2] rounded-xl p-6 h-full">
+              <p className="text-xs font-semibold text-[#1B7A43] mb-1.5">Leitura do seu intestino</p>
+              <p className="text-sm text-[#11261B] leading-relaxed">{diagnosis.bowelInsight}</p>
             </div>
+          ) : null;
 
-            {(diagnosis.sleepInsight || diagnosis.bowelInsight) && (
-              <div className="bg-white border border-[#D6DFD2] rounded-xl p-6 space-y-4">
-                {diagnosis.sleepInsight && (
-                  <div>
-                    <p className="text-xs font-semibold text-[#1B7A43] mb-1">Leitura do seu sono</p>
-                    <p className="text-sm text-[#11261B] leading-relaxed">{diagnosis.sleepInsight}</p>
-                  </div>
-                )}
-                {diagnosis.bowelInsight && (
-                  <div className={diagnosis.sleepInsight ? 'pt-4 border-t border-[#E1E8DD]' : ''}>
-                    <p className="text-xs font-semibold text-[#1B7A43] mb-1">Leitura do seu intestino</p>
-                    <p className="text-sm text-[#11261B] leading-relaxed">{diagnosis.bowelInsight}</p>
-                  </div>
-                )}
-              </div>
-            )}
-
-            <div className="bg-[#EDF2EA] border border-[#D6DFD2] rounded-xl p-6">
+          const awarenessCard = (
+            <div className="bg-[#EDF2EA] border border-[#D6DFD2] rounded-xl p-6 h-full">
               <p className="text-xs font-semibold text-[#1B7A43] mb-1.5">Sobre o Desafio 21 Dias com Chia</p>
               <p className="text-sm text-[#11261B] leading-relaxed">{diagnosis.chiaAwarenessCopy}</p>
             </div>
-          </div>
-        </div>
+          );
+
+          return (
+            <>
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+                <div className="lg:col-span-7 flex flex-col gap-6">
+                  <div className="bg-white border border-[#D6DFD2] rounded-xl p-6 sm:p-8 flex flex-col gap-5 flex-1">
+                    <div>
+                      <p className="text-xs font-medium text-[#1B7A43] mb-1">Curva estimada em 21 dias</p>
+                      <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#11261B]">
+                        A diferença entre seguir um protocolo e continuar no improviso
+                      </h2>
+                    </div>
+                    <ProjectionChart points={diagnosis.projection} targetWeight={diagnosis.targetWeight} />
+                  </div>
+
+                  {stackUnderChart && (
+                    <>
+                      {(hasSleep || hasBowel) && (
+                        <div
+                          className={`grid grid-cols-1 ${
+                            hasSleep && hasBowel ? 'sm:grid-cols-2' : ''
+                          } gap-6`}
+                        >
+                          {sleepCard}
+                          {bowelCard}
+                        </div>
+                      )}
+                      {awarenessCard}
+                    </>
+                  )}
+                </div>
+
+                <div className="lg:col-span-5 flex flex-col">
+                  <div className="bg-[#11261B] text-[#F6F8F4] rounded-xl p-6 sm:p-8 flex-1 flex flex-col justify-between">
+                    <div>
+                      <p className="text-xs font-medium text-[#7AD39B] mb-2">
+                        {diagnosis.blockers.length > 1
+                          ? `Seus ${diagnosis.blockers.length} maiores freios hoje`
+                          : 'Seu maior freio hoje'}
+                      </p>
+
+                      <div className="space-y-5">
+                        {diagnosis.blockers.map((blocker, idx) => (
+                          <div
+                            key={blocker.key}
+                            className={idx > 0 ? 'pt-4 border-t border-white/15' : ''}
+                          >
+                            <h2 className="font-display text-2xl sm:text-3xl font-bold text-white mb-2 leading-tight">
+                              {blocker.title}
+                            </h2>
+                            <p className="text-sm text-[#D3DDD6] leading-relaxed">{blocker.copy}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <p className="text-sm text-[#7AD39B] leading-relaxed pt-4 mt-6 border-t border-white/15">
+                      {diagnosis.hydrationAlert}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {!stackUnderChart && (
+                <div className={`grid grid-cols-1 ${rowColsClass} gap-6 mt-6`}>
+                  {sleepCard}
+                  {bowelCard}
+                  {awarenessCard}
+                </div>
+              )}
+            </>
+          );
+        })()}
       </section>
 
       {/* Personalized Daily Chia Ritual */}
