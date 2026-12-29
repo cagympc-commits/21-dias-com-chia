@@ -5,14 +5,23 @@ import {
   calculateBMI,
   calculateDailyWaterLiters,
   classifyBMI,
+  extractFirstName,
   getProgressPercent,
   INITIAL_ANSWERS,
   normalizePersistedAnswers,
   parseNumericInput,
   toggleMultiOption,
+  TOTAL_STEPS,
   validateLeadForm,
   validateStepInput,
 } from './quizLogic';
+
+test('extractFirstName formats first word cleanly', () => {
+  assert.equal(extractFirstName('  maria silva  '), 'Maria');
+  assert.equal(extractFirstName('RAFAEL'), 'Rafael');
+  assert.equal(extractFirstName('a'), null);
+  assert.equal(extractFirstName('   '), null);
+});
 
 test('parseNumericInput handles Brazilian decimal comma and rejects garbage', () => {
   assert.equal(parseNumericInput('78,5'), 78.5);
@@ -37,11 +46,12 @@ test('calculateDailyWaterLiters scales by weight and activity level', () => {
   assert.equal(calculateDailyWaterLiters(80, 'ativo'), 3.4);
 });
 
-test('getProgressPercent clamps cleanly across the 10 steps', () => {
-  assert.equal(getProgressPercent(1, 10), 10);
-  assert.equal(getProgressPercent(5, 10), 50);
-  assert.equal(getProgressPercent(10, 10), 100);
-  assert.equal(getProgressPercent(99, 10), 100);
+test('getProgressPercent clamps cleanly across all 14 steps', () => {
+  assert.equal(TOTAL_STEPS, 14);
+  assert.equal(getProgressPercent(1, 14), 7);
+  assert.equal(getProgressPercent(7, 14), 50);
+  assert.equal(getProgressPercent(14, 14), 100);
+  assert.equal(getProgressPercent(99, 14), 100);
 });
 
 test('toggleMultiOption adds and removes options cleanly', () => {
@@ -55,7 +65,7 @@ test('toggleMultiOption adds and removes options cleanly', () => {
   assert.deepEqual(removed, ['desinchar']);
 });
 
-test('normalizePersistedAnswers migrates legacy single-select fields to arrays', () => {
+test('normalizePersistedAnswers migrates legacy single-select fields and fills new fields', () => {
   const migrated = normalizePersistedAnswers({
     gender: 'mulher',
     goal: 'secar_barriga',
@@ -63,63 +73,81 @@ test('normalizePersistedAnswers migrates legacy single-select fields to arrays',
     history: 'efeito_sanfona',
   });
 
+  assert.equal(migrated.name, '');
+  assert.equal(migrated.age, '');
+  assert.equal(migrated.sleepHours, null);
+  assert.equal(migrated.bowelFrequency, null);
   assert.deepEqual(migrated.goals, ['secar_barriga']);
   assert.deepEqual(migrated.sabotadores, ['ansiedade_noite']);
   assert.deepEqual(migrated.histories, ['efeito_sanfona']);
 });
 
-test('validateStepInput blocks empty multi-select steps and invalid metrics', () => {
+test('validateStepInput validates all 14 steps including name, age, sleep, bowel and metrics', () => {
   const step1Empty = validateStepInput(1, INITIAL_ANSWERS);
   assert.equal(step1Empty.valid, false);
   assert.ok(step1Empty.errors.gender);
 
-  assert.equal(validateStepInput(3, INITIAL_ANSWERS).valid, false);
-  assert.equal(validateStepInput(3, { ...INITIAL_ANSWERS, goals: ['secar_barriga', 'desinchar'] }).valid, true);
+  assert.equal(validateStepInput(2, INITIAL_ANSWERS).valid, false);
+  assert.equal(validateStepInput(2, { ...INITIAL_ANSWERS, name: 'Ana Paula' }).valid, true);
 
-  assert.equal(validateStepInput(6, INITIAL_ANSWERS).valid, false);
-  assert.equal(
-    validateStepInput(6, { ...INITIAL_ANSWERS, sabotadores: ['ansiedade_noite', 'falta_tempo'] }).valid,
-    true
-  );
+  assert.equal(validateStepInput(3, { ...INITIAL_ANSWERS, age: '10' }).valid, false);
+  assert.equal(validateStepInput(3, { ...INITIAL_ANSWERS, age: '34' }).valid, true);
 
-  assert.equal(validateStepInput(7, INITIAL_ANSWERS).valid, false);
-  assert.equal(
-    validateStepInput(7, { ...INITIAL_ANSWERS, histories: ['efeito_sanfona', 'nao_mantem_rotina'] }).valid,
-    true
-  );
-
-  const step2Invalid = validateStepInput(2, {
+  const step4Invalid = validateStepInput(4, {
     ...INITIAL_ANSWERS,
     weightKg: '15',
     heightCm: '90',
   });
-  assert.equal(step2Invalid.valid, false);
-  assert.ok(step2Invalid.errors.weightKg);
-  assert.ok(step2Invalid.errors.heightCm);
+  assert.equal(step4Invalid.valid, false);
+  assert.ok(step4Invalid.errors.weightKg);
+  assert.ok(step4Invalid.errors.heightCm);
 
-  const step2Valid = validateStepInput(2, {
-    ...INITIAL_ANSWERS,
-    weightKg: '82,5',
-    heightCm: '170',
-  });
-  assert.equal(step2Valid.valid, true);
+  assert.equal(
+    validateStepInput(4, {
+      ...INITIAL_ANSWERS,
+      weightKg: '82,5',
+      heightCm: '170',
+    }).valid,
+    true
+  );
 
-  const step10InvalidGoal = validateStepInput(10, {
+  assert.equal(validateStepInput(5, INITIAL_ANSWERS).valid, false);
+  assert.equal(validateStepInput(5, { ...INITIAL_ANSWERS, goals: ['secar_barriga', 'desinchar'] }).valid, true);
+
+  assert.equal(validateStepInput(7, INITIAL_ANSWERS).valid, false);
+  assert.equal(validateStepInput(7, { ...INITIAL_ANSWERS, sleepHours: '5_a_6h' }).valid, true);
+
+  assert.equal(validateStepInput(8, INITIAL_ANSWERS).valid, false);
+  assert.equal(validateStepInput(8, { ...INITIAL_ANSWERS, bowelFrequency: 'dia_sim_dia_nao' }).valid, true);
+
+  assert.equal(validateStepInput(10, INITIAL_ANSWERS).valid, false);
+  assert.equal(
+    validateStepInput(10, { ...INITIAL_ANSWERS, sabotadores: ['ansiedade_noite', 'falta_tempo'] }).valid,
+    true
+  );
+
+  assert.equal(validateStepInput(11, INITIAL_ANSWERS).valid, false);
+  assert.equal(
+    validateStepInput(11, { ...INITIAL_ANSWERS, histories: ['efeito_sanfona', 'nao_mantem_rotina'] }).valid,
+    true
+  );
+
+  const step14InvalidGoal = validateStepInput(14, {
     ...INITIAL_ANSWERS,
     weightKg: '80',
     targetWeightKg: '85',
     commitment: 'total_hoje',
   });
-  assert.equal(step10InvalidGoal.valid, false);
-  assert.ok(step10InvalidGoal.errors.targetWeightKg);
+  assert.equal(step14InvalidGoal.valid, false);
+  assert.ok(step14InvalidGoal.errors.targetWeightKg);
 
-  const step10Valid = validateStepInput(10, {
+  const step14Valid = validateStepInput(14, {
     ...INITIAL_ANSWERS,
     weightKg: '80',
     targetWeightKg: '72',
     commitment: 'total_hoje',
   });
-  assert.equal(step10Valid.valid, true);
+  assert.equal(step14Valid.valid, true);
 });
 
 test('validateLeadForm enforces name, email, and Brazilian WhatsApp length', () => {
@@ -133,13 +161,17 @@ test('validateLeadForm enforces name, email, and Brazilian WhatsApp length', () 
   assert.equal(good.valid, true);
 });
 
-test('buildDiagnosis handles multiple goals and sabotadores accurately', () => {
+test('buildDiagnosis personalizes name, age, sleep, bowel, goals, and sabotadores accurately', () => {
   const result = buildDiagnosis({
     gender: 'homem',
+    name: 'carlos mendes',
+    age: '39',
     weightKg: '96',
     heightCm: '178',
     goals: ['secar_barriga', 'energia_saude'],
     lifestyle: 'sedentario',
+    sleepHours: 'menos_5h',
+    bowelFrequency: '2_3_dias',
     waterIntake: 'menos_1l',
     sabotadores: ['fome_descontrolada', 'ansiedade_noite'],
     histories: ['efeito_sanfona', 'nao_mantem_rotina'],
@@ -150,6 +182,12 @@ test('buildDiagnosis handles multiple goals and sabotadores accurately', () => {
   });
 
   assert.equal(result.gender, 'homem');
+  assert.equal(result.firstName, 'Carlos');
+  assert.equal(result.age, 39);
+  assert.match(result.headline, /^Carlos, seu diagnóstico está pronto:/);
+  assert.match(result.subheadline, /39 anos/);
+  assert.ok(result.sleepInsight && result.sleepInsight.includes('5h'));
+  assert.ok(result.bowelInsight && result.bowelInsight.includes('3 dias'));
   assert.equal(result.bmi.value, 30.3);
   assert.equal(result.totalToLose, 12);
   assert.equal(result.dailyWaterTargetLiters, 3.4);

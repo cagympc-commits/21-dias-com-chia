@@ -1,11 +1,13 @@
 import type {
   BloatingOption,
+  BowelFrequencyOption,
   ChiaAwarenessOption,
   CommitmentOption,
   GoalOption,
   HistoryOption,
   LifestyleOption,
   SabotadorOption,
+  SleepOption,
   WaterOption,
 } from '../utils/quizLogic';
 
@@ -73,6 +75,52 @@ export const LIFESTYLE_OPTIONS: QuizChoice<LifestyleOption>[] = [
     value: 'ativo',
     title: 'Muito ativo',
     description: 'Treino 5 vezes ou mais, porém a gordura localizada não cede.',
+  },
+];
+
+export const SLEEP_OPTIONS: QuizChoice<SleepOption>[] = [
+  {
+    value: 'menos_5h',
+    title: 'Menos de 5 horas por dia',
+    description: 'Acordo cansado e sinto mais vontade de comer doce durante o dia.',
+  },
+  {
+    value: '5_a_6h',
+    title: 'Entre 5 e 6 horas por dia',
+    description: 'Durmo menos do que deveria por causa da rotina corrida.',
+  },
+  {
+    value: '7_a_8h',
+    title: 'Entre 7 e 8 horas por dia',
+    description: 'Consigo manter um sono equilibrado na maior parte dos dias.',
+  },
+  {
+    value: 'mais_8h',
+    title: 'Mais de 8 horas por dia',
+    description: 'Durmo bastante, mesmo quando acordo sem tanta disposição.',
+  },
+];
+
+export const BOWEL_FREQUENCY_OPTIONS: QuizChoice<BowelFrequencyOption>[] = [
+  {
+    value: 'mais_1_dia',
+    title: 'Mais de 1 vez por dia',
+    description: 'Meu intestino funciona com bastante frequência.',
+  },
+  {
+    value: 'todo_dia',
+    title: '1 vez por dia',
+    description: 'Costumo ir ao banheiro todos os dias em um horário regular.',
+  },
+  {
+    value: 'dia_sim_dia_nao',
+    title: 'Dia sim, dia não',
+    description: 'Vou ao banheiro a cada 2 dias e às vezes sinto inchaço.',
+  },
+  {
+    value: '2_3_dias',
+    title: 'A cada 3 dias ou menos',
+    description: 'Meu intestino vive preso e sinto a barriga pesada e estufada.',
   },
 ];
 

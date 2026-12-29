@@ -4,7 +4,7 @@ import { formatKg, parseNumericInput } from '../utils/quizLogic';
 interface BodyMeasurePickerProps {
   id: string;
   label: string;
-  unit: 'kg' | 'cm';
+  unit: 'kg' | 'cm' | 'anos';
   value: string;
   min: number;
   max: number;
@@ -75,7 +75,7 @@ export function BodyMeasurePicker({
                   aria-hidden="true"
                   className="col-start-1 row-start-1 font-display text-4xl sm:text-[2.75rem] font-bold tabular-nums leading-none whitespace-pre invisible px-0.5"
                 >
-                  {value || (unit === 'kg' ? '--' : '---')}
+                  {value || (unit === 'cm' ? '---' : '--')}
                 </span>
                 <input
                   id={id}
@@ -83,7 +83,7 @@ export function BodyMeasurePicker({
                   size={1}
                   inputMode={step < 1 ? 'decimal' : 'numeric'}
                   value={value}
-                  placeholder={unit === 'kg' ? '--' : '---'}
+                  placeholder={unit === 'cm' ? '---' : '--'}
                   onChange={(e) => onChange(e.target.value)}
                   onBlur={() => {
                     if (Number.isFinite(parsed)) {

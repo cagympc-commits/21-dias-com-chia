@@ -3,12 +3,14 @@ import { AlertCircle, ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import {
   ASSETS,
   BLOATING_OPTIONS,
+  BOWEL_FREQUENCY_OPTIONS,
   CHIA_AWARENESS_OPTIONS,
   COMMITMENT_OPTIONS,
   GOAL_OPTIONS,
   HISTORY_OPTIONS,
   LIFESTYLE_OPTIONS,
   SABOTADOR_OPTIONS,
+  SLEEP_OPTIONS,
   WATER_OPTIONS,
   type QuizChoice,
 } from '../data/quizSteps';
@@ -16,6 +18,7 @@ import {
   calculateBMI,
   calculateDailyWaterLiters,
   classifyBMI,
+  extractFirstName,
   formatKg,
   formatLiters,
   getProgressPercent,
@@ -52,6 +55,7 @@ export function QuizFlow({
 
   const genderWord = answers.gender === 'homem' ? 'pronto' : 'pronta';
   const tiredWord = answers.gender === 'homem' ? 'cansado' : 'cansada';
+  const firstName = extractFirstName(answers.name);
   const percent = getProgressPercent(step, TOTAL_STEPS);
 
   const handleBack = () => {
@@ -215,7 +219,7 @@ export function QuizFlow({
 
   switch (step) {
     case 1:
-      kicker = 'Etapa 1 de 10 · Perfil biológico';
+      kicker = `Etapa 1 de ${TOTAL_STEPS} · Perfil biológico`;
       title = 'Primeiro: qual é o seu gênero?';
       subtitle =
         'Homens e mulheres têm retenção, metabolismo e curva de resposta diferentes. Isso calibra toda a sua dose no Desafio 21 Dias com Chia.';
@@ -293,8 +297,73 @@ export function QuizFlow({
       );
       break;
 
-    case 2: {
-      kicker = 'Etapa 2 de 10 · Medidas atuais';
+    case 2:
+      kicker = `Etapa 2 de ${TOTAL_STEPS} · Personalização`;
+      title = 'Qual é o seu nome?';
+      subtitle = 'Vamos usar seu nome para personalizar o seu diagnóstico e o plano de 21 dias no final.';
+      content = (
+        <div className="bg-white border border-[#D6DFD2] rounded-2xl p-5 sm:p-7">
+          <label htmlFor="userName" className="block text-sm font-semibold text-[#11261B] mb-2">
+            Seu primeiro nome (ou nome completo)
+          </label>
+          <input
+            id="userName"
+            type="text"
+            autoComplete="given-name"
+            placeholder="Ex: Maria, Rafael..."
+            value={answers.name}
+            onChange={(e) => {
+              onUpdateAnswers({ name: e.target.value });
+              setErrors((prev) => ({ ...prev, name: '' }));
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                handleNext();
+              }
+            }}
+            className="w-full px-4 py-3.5 text-lg font-medium text-[#11261B] bg-[#F6F8F4] border border-[#D6DFD2] rounded-xl focus:outline-none focus:border-[#1B7A43] focus:ring-2 focus:ring-[#1B7A43]/20 transition-colors"
+          />
+          {firstName && (
+            <p className="mt-3 text-sm text-[#1B7A43] font-medium">
+              Seu diagnóstico final será personalizado para {firstName}.
+            </p>
+          )}
+          {renderError('name')}
+        </div>
+      );
+      break;
+
+    case 3:
+      kicker = `Etapa 3 de ${TOTAL_STEPS} · Idade`;
+      title = firstName ? `Quantos anos você tem, ${firstName}?` : 'Quantos anos você tem?';
+      subtitle =
+        'Seu metabolismo e sua resposta hormonal mudam com a idade. Ajuste a barra ou clique no número para digitar.';
+      content = (
+        <div className="bg-white border border-[#D6DFD2] rounded-2xl p-5 sm:p-7 space-y-4">
+          <BodyMeasurePicker
+            id="userAge"
+            label="Sua idade"
+            unit="anos"
+            value={answers.age}
+            min={14}
+            max={90}
+            step={1}
+            fallbackValue={32}
+            ticks={[18, 30, 42, 54, 68, 80]}
+            onChange={(nextRaw) => {
+              onUpdateAnswers({ age: nextRaw });
+              setErrors((prev) => ({ ...prev, age: '' }));
+            }}
+            onEnter={handleNext}
+          />
+          {renderError('age')}
+        </div>
+      );
+      break;
+
+    case 4: {
+      kicker = `Etapa 4 de ${TOTAL_STEPS} · Medidas atuais`;
       title = 'Sem mentir para a balança: qual é o seu peso e altura hoje?';
       subtitle =
         'Arraste as barras, use os botões − e + ou clique no número para digitar. Seu IMC e sua meta de água atualizam na hora.';
@@ -401,8 +470,8 @@ export function QuizFlow({
       break;
     }
 
-    case 3:
-      kicker = 'Etapa 3 de 10 · Seus objetivos';
+    case 5:
+      kicker = `Etapa 5 de ${TOTAL_STEPS} · Seus objetivos`;
       title = 'O que você quer resolver de uma vez por todas nos próximos 21 dias?';
       subtitle = 'Marque todos os objetivos que fazem sentido para você agora. Seu plano vai atacar cada um deles.';
       content = (
@@ -413,8 +482,8 @@ export function QuizFlow({
       );
       break;
 
-    case 4:
-      kicker = 'Etapa 4 de 10 · Estilo de vida';
+    case 6:
+      kicker = `Etapa 6 de ${TOTAL_STEPS} · Estilo de vida`;
       title = 'Como é a sua rotina de movimento hoje?';
       subtitle = 'Sem julgamento — precisamos da verdade para ajustar sua meta de água e o ritmo de queima.';
       content = (
@@ -425,8 +494,34 @@ export function QuizFlow({
       );
       break;
 
-    case 5:
-      kicker = 'Etapa 5 de 10 · Hidratação real';
+    case 7:
+      kicker = `Etapa 7 de ${TOTAL_STEPS} · Rotina de sono`;
+      title = 'Quantas horas você dorme por dia?';
+      subtitle =
+        'Dormir pouco desregula os hormônios da fome e aumenta a compulsão por carboidratos no dia seguinte.';
+      content = (
+        <div>
+          {renderChoiceList('sleepHours', SLEEP_OPTIONS, answers.sleepHours)}
+          {renderError('sleepHours')}
+        </div>
+      );
+      break;
+
+    case 8:
+      kicker = `Etapa 8 de ${TOTAL_STEPS} · Ritmo intestinal`;
+      title = 'Com que frequência você vai ao banheiro fazer cocô?';
+      subtitle =
+        'O intestino preso acumula volume abdominal e trava o desinchaço. Isso ajuda a calibrar a dose de chia e água.';
+      content = (
+        <div>
+          {renderChoiceList('bowelFrequency', BOWEL_FREQUENCY_OPTIONS, answers.bowelFrequency)}
+          {renderError('bowelFrequency')}
+        </div>
+      );
+      break;
+
+    case 9:
+      kicker = `Etapa 9 de ${TOTAL_STEPS} · Hidratação real`;
       title = 'Quanta água pura você realmente bebe por dia?';
       subtitle =
         liveWater !== null
@@ -440,8 +535,8 @@ export function QuizFlow({
       );
       break;
 
-    case 6:
-      kicker = 'Etapa 6 de 10 · Seus maiores sabotadores';
+    case 10:
+      kicker = `Etapa 10 de ${TOTAL_STEPS} · Seus maiores sabotadores`;
       title = 'O que mais derruba o seu emagrecimento hoje?';
       subtitle = 'Seja honesto consigo mesmo e marque tudo o que costuma te travar no dia a dia.';
       content = (
@@ -452,8 +547,8 @@ export function QuizFlow({
       );
       break;
 
-    case 7:
-      kicker = 'Etapa 7 de 10 · Histórico';
+    case 11:
+      kicker = `Etapa 11 de ${TOTAL_STEPS} · Histórico`;
       title = 'Quais dessas frases resumem melhor o que você já tentou?';
       subtitle = `Você está ${tiredWord} de começar e parar? Marque todas as situações com que você se identifica.`;
       content = (
@@ -464,8 +559,8 @@ export function QuizFlow({
       );
       break;
 
-    case 8:
-      kicker = 'Etapa 8 de 10 · Inchaço e energia';
+    case 12:
+      kicker = `Etapa 12 de ${TOTAL_STEPS} · Inchaço e energia`;
       title = 'Com que frequência você termina o dia com a barriga estufada e sem energia?';
       subtitle = 'Retenção crônica esconde resultados e drena sua disposição logo depois do almoço.';
       content = (
@@ -476,8 +571,8 @@ export function QuizFlow({
       );
       break;
 
-    case 9:
-      kicker = 'Etapa 9 de 10 · Conhecimento do método';
+    case 13:
+      kicker = `Etapa 13 de ${TOTAL_STEPS} · Conhecimento do método`;
       title = 'Você já ouviu falar sobre o Desafio 21 Dias com Chia?';
       subtitle = 'Queremos adaptar a explicação e o nível de detalhe do seu protocolo para o ponto exato onde você está.';
       content = (
@@ -488,9 +583,11 @@ export function QuizFlow({
       );
       break;
 
-    case 10: {
-      kicker = 'Etapa 10 de 10 · Meta e compromisso final';
-      title = `Último passo: quanto quer eliminar e quão ${genderWord} você está?`;
+    case 14: {
+      kicker = `Etapa ${TOTAL_STEPS} de ${TOTAL_STEPS} · Meta e compromisso final`;
+      title = firstName
+        ? `Último passo, ${firstName}: quanto quer eliminar e quão ${genderWord} você está?`
+        : `Último passo: quanto quer eliminar e quão ${genderWord} você está?`;
       subtitle =
         hasValidMetrics
           ? `Seu peso atual é ${formatKg(parsedWeight)} kg. Ajuste a barra abaixo desse valor e sele seu compromisso pelos próximos 21 dias.`

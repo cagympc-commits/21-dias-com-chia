@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AnalyzingScreen } from './components/AnalyzingScreen';
-import { BrandTitle, Header } from './components/Header';
+import { ExpertVideoScreen } from './components/ExpertVideoScreen';
+import { Header } from './components/Header';
 import { LandingHero } from './components/LandingHero';
 import { QuizFlow } from './components/QuizFlow';
 import { ResultsView } from './components/ResultsView';
@@ -16,7 +17,7 @@ import {
   type QuizAnswers,
 } from './utils/quizLogic';
 
-type ViewMode = 'landing' | 'quiz' | 'analyzing' | 'results';
+type ViewMode = 'landing' | 'quiz' | 'video' | 'analyzing' | 'results';
 
 function resolveInitialState(): {
   view: ViewMode;
@@ -53,7 +54,7 @@ export default function App() {
   const [lead, setLead] = useState<LeadSubmission | null>(initial.lead);
 
   useEffect(() => {
-    if (view === 'analyzing') return;
+    if (view === 'analyzing' || view === 'video') return;
     saveQuizState({
       view,
       step,
@@ -92,6 +93,31 @@ export default function App() {
     setView('landing');
   }, []);
 
+  const handleStepChange = useCallback(
+    (nextStep: number) => {
+      const videoAfterStep = TOTAL_STEPS - 1;
+      if (
+        (step === videoAfterStep && nextStep === TOTAL_STEPS) ||
+        (step === TOTAL_STEPS && nextStep === videoAfterStep)
+      ) {
+        setView('video');
+        return;
+      }
+      setStep(nextStep);
+    },
+    [step]
+  );
+
+  const handleVideoBack = useCallback(() => {
+    setStep(TOTAL_STEPS - 1);
+    setView('quiz');
+  }, []);
+
+  const handleVideoContinue = useCallback(() => {
+    setStep(TOTAL_STEPS);
+    setView('quiz');
+  }, []);
+
   const handleFinishQuiz = useCallback(() => {
     setView('analyzing');
   }, []);
@@ -111,7 +137,6 @@ export default function App() {
       <Header
         view={view}
         step={step}
-        onStartQuiz={() => handleStartQuiz()}
         onReset={handleReset}
         onGoHome={handleGoHome}
       />
@@ -124,9 +149,13 @@ export default function App() {
             step={step}
             answers={answers}
             onUpdateAnswers={handleUpdateAnswers}
-            onStepChange={setStep}
+            onStepChange={handleStepChange}
             onFinishQuiz={handleFinishQuiz}
           />
+        )}
+
+        {view === 'video' && (
+          <ExpertVideoScreen onBack={handleVideoBack} onContinue={handleVideoContinue} />
         )}
 
         {view === 'analyzing' && <AnalyzingScreen answers={answers} onComplete={handleAnalysisComplete} />}
@@ -140,13 +169,6 @@ export default function App() {
           />
         )}
       </div>
-
-      <footer className="border-t border-[#D6DFD2] bg-[#EDF2EA] py-8">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#495D51]">
-          <BrandTitle compact />
-          <p>© 2026 21 Dias com Chia. Todos os direitos reservados.</p>
-        </div>
-      </footer>
     </div>
   );
 }

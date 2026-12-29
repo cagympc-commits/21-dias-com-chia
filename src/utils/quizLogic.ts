@@ -4,6 +4,10 @@ export type GoalOption = 'secar_barriga' | 'perder_5_10' | 'desinchar' | 'energi
 
 export type LifestyleOption = 'sedentario' | 'leve' | 'moderado' | 'ativo';
 
+export type SleepOption = 'menos_5h' | '5_a_6h' | '7_a_8h' | 'mais_8h';
+
+export type BowelFrequencyOption = 'mais_1_dia' | 'todo_dia' | 'dia_sim_dia_nao' | '2_3_dias';
+
 export type WaterOption = 'menos_1l' | '1_a_1_5l' | '2_a_2_5l' | 'mais_3l';
 
 export type SabotadorOption =
@@ -31,10 +35,14 @@ export type CommitmentOption = 'total_hoje' | 'motivado_direcao' | 'quero_testar
 
 export interface QuizAnswers {
   gender: Gender | null;
+  name: string;
+  age: string;
   weightKg: string;
   heightCm: string;
   goals: GoalOption[];
   lifestyle: LifestyleOption | null;
+  sleepHours: SleepOption | null;
+  bowelFrequency: BowelFrequencyOption | null;
   waterIntake: WaterOption | null;
   sabotadores: SabotadorOption[];
   histories: HistoryOption[];
@@ -70,6 +78,12 @@ export interface BlockerDetail {
 
 export interface DiagnosisResult {
   gender: Gender;
+  firstName: string | null;
+  age: number | null;
+  sleepHours: SleepOption | null;
+  bowelFrequency: BowelFrequencyOption | null;
+  sleepInsight: string | null;
+  bowelInsight: string | null;
   bmi: BMIClassification;
   currentWeight: number;
   targetWeight: number;
@@ -109,15 +123,19 @@ export interface PersistedQuizState {
   lead: LeadSubmission | null;
 }
 
-export const TOTAL_STEPS = 10;
+export const TOTAL_STEPS = 14;
 export const STORAGE_KEY = 'chia_21_dias_quiz_state_v1';
 
 export const INITIAL_ANSWERS: QuizAnswers = {
   gender: null,
+  name: '',
+  age: '',
   weightKg: '',
   heightCm: '',
   goals: [],
   lifestyle: null,
+  sleepHours: null,
+  bowelFrequency: null,
   waterIntake: null,
   sabotadores: [],
   histories: [],
@@ -126,6 +144,14 @@ export const INITIAL_ANSWERS: QuizAnswers = {
   targetWeightKg: '',
   commitment: null,
 };
+
+export function extractFirstName(raw: string): string | null {
+  const cleaned = raw.trim().replace(/\s+/g, ' ');
+  if (!cleaned) return null;
+  const first = cleaned.split(' ')[0];
+  if (first.length < 2) return null;
+  return first.charAt(0).toUpperCase() + first.slice(1).toLowerCase();
+}
 
 export function parseNumericInput(raw: string): number {
   const normalized = raw.trim().replace(',', '.');
@@ -228,6 +254,20 @@ export function validateStepInput(step: number, answers: QuizAnswers): Validatio
       }
       break;
     case 2: {
+      const trimmedName = answers.name.trim();
+      if (trimmedName.length < 2) {
+        errors.name = 'Digite seu nome para personalizar o seu diagnóstico.';
+      }
+      break;
+    }
+    case 3: {
+      const age = parseNumericInput(answers.age);
+      if (!Number.isFinite(age) || age < 14 || age > 100) {
+        errors.age = 'Informe uma idade válida entre 14 e 100 anos.';
+      }
+      break;
+    }
+    case 4: {
       const weight = parseNumericInput(answers.weightKg);
       const height = parseNumericInput(answers.heightCm);
       if (!Number.isFinite(weight) || weight < 35 || weight > 250) {
@@ -238,42 +278,52 @@ export function validateStepInput(step: number, answers: QuizAnswers): Validatio
       }
       break;
     }
-    case 3:
+    case 5:
       if (answers.goals.length === 0) {
         errors.goals = 'Selecione pelo menos um objetivo para continuar.';
       }
       break;
-    case 4:
+    case 6:
       if (!answers.lifestyle) {
         errors.lifestyle = 'Selecione seu nível de atividade atual.';
       }
       break;
-    case 5:
+    case 7:
+      if (!answers.sleepHours) {
+        errors.sleepHours = 'Informe quantas horas você costuma dormir por dia.';
+      }
+      break;
+    case 8:
+      if (!answers.bowelFrequency) {
+        errors.bowelFrequency = 'Informe com que frequência você vai ao banheiro.';
+      }
+      break;
+    case 9:
       if (!answers.waterIntake) {
         errors.waterIntake = 'Informe quanta água você realmente bebe por dia.';
       }
       break;
-    case 6:
+    case 10:
       if (answers.sabotadores.length === 0) {
         errors.sabotadores = 'Escolha pelo menos um sabotador do seu emagrecimento.';
       }
       break;
-    case 7:
+    case 11:
       if (answers.histories.length === 0) {
         errors.histories = 'Selecione pelo menos uma opção sobre suas tentativas anteriores.';
       }
       break;
-    case 8:
+    case 12:
       if (!answers.bloating) {
         errors.bloating = 'Informe com que frequência você sente inchaço ou cansaço.';
       }
       break;
-    case 9:
+    case 13:
       if (!answers.chiaAwareness) {
         errors.chiaAwareness = 'Diga se você já conhece o Desafio 21 Dias com Chia.';
       }
       break;
-    case 10: {
+    case 14: {
       const currentWeight = parseNumericInput(answers.weightKg);
       const targetWeight = parseNumericInput(answers.targetWeightKg);
       if (!Number.isFinite(targetWeight) || targetWeight < 35 || targetWeight > 240) {
@@ -345,6 +395,36 @@ const SABOTADOR_MAP: Record<SabotadorOption, { title: string; copy: string }> = 
   },
 };
 
+function buildSleepInsight(sleep: SleepOption | null): string | null {
+  switch (sleep) {
+    case 'menos_5h':
+      return 'Dormindo menos de 5h por dia, seu cortisol sobe e a fome noturna dispara. A chia hidratada no fim da tarde ajuda a segurar o apetite mesmo em noites curtas.';
+    case '5_a_6h':
+      return 'Com 5 a 6h de sono, seu corpo tende a buscar açúcar rápido no dia seguinte. Estabilizar a saciedade desde a manhã evita esse ciclo.';
+    case '7_a_8h':
+      return 'Seu tempo de sono está na faixa ideal para recuperação hormonal e queima de gordura durante os 21 dias.';
+    case 'mais_8h':
+      return 'Você tem uma ótima base de descanso — ajustar fibra e água agora acelera ainda mais a resposta do metabolismo.';
+    default:
+      return null;
+  }
+}
+
+function buildBowelInsight(bowel: BowelFrequencyOption | null): string | null {
+  switch (bowel) {
+    case '2_3_dias':
+      return 'Ir ao banheiro a cada 3 dias ou menos aumenta o estufamento e pesa direto na balança. Chia bem hidratada + meta certa de água ajudam a destravar o intestino nos primeiros dias.';
+    case 'dia_sim_dia_nao':
+      return 'Ritmo intestinal irregular retém líquido e volume abdominal. A fibra solúvel da chia hidratada regula a frequência sem agredir.';
+    case 'todo_dia':
+      return 'Ir ao banheiro 1 vez por dia é um ótimo sinal — com chia e água na dose certa, você potencializa ainda mais o desinchaço.';
+    case 'mais_1_dia':
+      return 'Seu trânsito intestinal já é ativo. A hidratação calibrada mantém o equilíbrio e evita desconforto durante o protocolo.';
+    default:
+      return null;
+  }
+}
+
 function buildAwarenessCopy(awareness: ChiaAwarenessOption | null, gender: Gender): string {
   const readyWord = gender === 'mulher' ? 'pronta' : 'pronto';
   switch (awareness) {
@@ -362,6 +442,9 @@ function buildAwarenessCopy(awareness: ChiaAwarenessOption | null, gender: Gende
 
 export function buildDiagnosis(answers: QuizAnswers): DiagnosisResult {
   const gender: Gender = answers.gender ?? 'mulher';
+  const firstName = extractFirstName(answers.name);
+  const parsedAge = parseNumericInput(answers.age);
+  const age = Number.isFinite(parsedAge) && parsedAge >= 14 && parsedAge <= 100 ? Math.round(parsedAge) : null;
   const currentWeight = parseNumericInput(answers.weightKg);
   const heightCm = parseNumericInput(answers.heightCm);
   const rawTarget = parseNumericInput(answers.targetWeightKg);
@@ -408,16 +491,18 @@ export function buildDiagnosis(answers: QuizAnswers): DiagnosisResult {
   );
 
   const hasNightAnxiety = blockerKeys.includes('ansiedade_noite');
+  const leadPrefix = firstName ? `${firstName}, seu` : 'Seu';
 
   const headline =
     gender === 'homem'
-      ? `Seu diagnóstico está pronto: você pode eliminar de ${formatKg(estimated21DayMin)} a ${formatKg(estimated21DayMax)} kg em 21 dias.`
-      : `Seu diagnóstico está pronto: você pode secar de ${formatKg(estimated21DayMin)} a ${formatKg(estimated21DayMax)} kg em 21 dias.`;
+      ? `${leadPrefix} diagnóstico está pronto: você pode eliminar de ${formatKg(estimated21DayMin)} a ${formatKg(estimated21DayMax)} kg em 21 dias.`
+      : `${leadPrefix} diagnóstico está pronto: você pode secar de ${formatKg(estimated21DayMin)} a ${formatKg(estimated21DayMax)} kg em 21 dias.`;
 
+  const agePart = age ? `, ${age} anos` : '';
   const subheadline =
     gender === 'homem'
-      ? `Chega de fingir que a barriga vai sumir sozinha. Com ${formatKg(safeWeight)} kg e IMC ${formatKg(bmi.value)}, seu corpo precisa de protocolo, saciedade real e disciplina de 21 dias.`
-      : `Chega de tentar dieta que te deixa com fome e irritada. Com ${formatKg(safeWeight)} kg e IMC ${formatKg(bmi.value)}, seu corpo responde rápido quando você corta a inflamação e controla o apetite.`;
+      ? `Chega de fingir que a barriga vai sumir sozinha. Com ${formatKg(safeWeight)} kg${agePart} e IMC ${formatKg(bmi.value)}, seu corpo precisa de protocolo, saciedade real e disciplina de 21 dias.`
+      : `Chega de tentar dieta que te deixa com fome e irritada. Com ${formatKg(safeWeight)} kg${agePart} e IMC ${formatKg(bmi.value)}, seu corpo responde rápido quando você corta a inflamação e controla o apetite.`;
 
   const morningDose = safeWeight >= 85 || gender === 'homem' ? '1 colher de sopa cheia (12g)' : '1 colher de sopa rasa (10g)';
   const preLunchDose = safeWeight >= 85 || gender === 'homem' ? '1 colher de sopa (12g)' : '1 colher de sobremesa (8g)';
@@ -438,6 +523,12 @@ export function buildDiagnosis(answers: QuizAnswers): DiagnosisResult {
 
   return {
     gender,
+    firstName,
+    age,
+    sleepHours: answers.sleepHours,
+    bowelFrequency: answers.bowelFrequency,
+    sleepInsight: buildSleepInsight(answers.sleepHours),
+    bowelInsight: buildBowelInsight(answers.bowelFrequency),
     bmi,
     currentWeight: safeWeight,
     targetWeight: safeTarget,
@@ -492,6 +583,10 @@ export function normalizePersistedAnswers(raw: Record<string, unknown>): QuizAns
   return {
     ...INITIAL_ANSWERS,
     ...(raw as Partial<QuizAnswers>),
+    name: typeof raw.name === 'string' ? raw.name : '',
+    age: typeof raw.age === 'string' ? raw.age : '',
+    sleepHours: (raw.sleepHours as SleepOption | null | undefined) ?? null,
+    bowelFrequency: (raw.bowelFrequency as BowelFrequencyOption | null | undefined) ?? null,
     goals,
     sabotadores,
     histories,

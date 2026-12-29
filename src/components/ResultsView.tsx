@@ -29,8 +29,11 @@ export function ResultsView({ diagnosis }: ResultsViewProps) {
       <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-12 lg:pt-14">
         <div className="max-w-3xl">
           <p className="text-xs sm:text-sm font-medium text-[#1B7A43] mb-3">
-            Diagnóstico concluído · {diagnosis.gender === 'homem' ? 'Homem' : 'Mulher'} ·{' '}
-            {formatKg(diagnosis.currentWeight)} kg → {formatKg(diagnosis.targetWeight)} kg
+            Diagnóstico concluído
+            {diagnosis.firstName ? ` · ${diagnosis.firstName}` : ''} ·{' '}
+            {diagnosis.gender === 'homem' ? 'Homem' : 'Mulher'}
+            {diagnosis.age ? ` · ${diagnosis.age} anos` : ''} · {formatKg(diagnosis.currentWeight)} kg →{' '}
+            {formatKg(diagnosis.targetWeight)} kg
           </p>
           <h1
             className="font-display font-bold tracking-tight text-[#11261B] leading-[1.03] mb-4"
@@ -40,23 +43,21 @@ export function ResultsView({ diagnosis }: ResultsViewProps) {
           </h1>
           <p className="text-base sm:text-lg text-[#495D51] leading-relaxed mb-7">{diagnosis.subheadline}</p>
 
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+          <div>
             <a
-              href={CHECKOUT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#liberar-protocolo"
+              onClick={(e) => {
+                const target = document.getElementById('liberar-protocolo');
+                if (target) {
+                  e.preventDefault();
+                  target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+              }}
               className="inline-flex items-center justify-center gap-2 px-7 py-4 text-base font-semibold text-white bg-[#C44012] hover:bg-[#A3330C] rounded-md transition-colors cursor-pointer min-h-[52px]"
             >
               <span>Liberar Desafio 21 Dias com Chia</span>
               <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
             </a>
-
-            <div className="flex items-baseline gap-2">
-              <span className="font-display text-3xl font-bold text-[#11261B] tabular-nums leading-none">
-                R$ 27,90
-              </span>
-              <span className="text-xs font-medium text-[#495D51]">pagamento único</span>
-            </div>
           </div>
         </div>
 
@@ -135,6 +136,23 @@ export function ResultsView({ diagnosis }: ResultsViewProps) {
               </p>
             </div>
 
+            {(diagnosis.sleepInsight || diagnosis.bowelInsight) && (
+              <div className="bg-white border border-[#D6DFD2] rounded-xl p-6 space-y-4">
+                {diagnosis.sleepInsight && (
+                  <div>
+                    <p className="text-xs font-semibold text-[#1B7A43] mb-1">Leitura do seu sono</p>
+                    <p className="text-sm text-[#11261B] leading-relaxed">{diagnosis.sleepInsight}</p>
+                  </div>
+                )}
+                {diagnosis.bowelInsight && (
+                  <div className={diagnosis.sleepInsight ? 'pt-4 border-t border-[#E1E8DD]' : ''}>
+                    <p className="text-xs font-semibold text-[#1B7A43] mb-1">Leitura do seu intestino</p>
+                    <p className="text-sm text-[#11261B] leading-relaxed">{diagnosis.bowelInsight}</p>
+                  </div>
+                )}
+              </div>
+            )}
+
             <div className="bg-[#EDF2EA] border border-[#D6DFD2] rounded-xl p-6">
               <p className="text-xs font-semibold text-[#1B7A43] mb-1.5">Sobre o Desafio 21 Dias com Chia</p>
               <p className="text-sm text-[#11261B] leading-relaxed">{diagnosis.chiaAwarenessCopy}</p>
@@ -199,10 +217,14 @@ export function ResultsView({ diagnosis }: ResultsViewProps) {
       </section>
 
       {/* Offer & Conversion Card */}
-      <section id="liberar-protocolo" className="max-w-4xl mx-auto px-4 sm:px-6 py-16">
+      <section id="liberar-protocolo" className="scroll-mt-20 max-w-4xl mx-auto px-4 sm:px-6 py-16">
         <div className="bg-[#11261B] text-[#F6F8F4] rounded-2xl p-6 sm:p-10">
           <div>
-            <p className="text-xs font-semibold text-[#7AD39B] mb-2">Oferta do seu diagnóstico</p>
+            <p className="text-xs font-semibold text-[#7AD39B] mb-2">
+              {diagnosis.firstName
+                ? `Oferta personalizada para ${diagnosis.firstName}`
+                : 'Oferta do seu diagnóstico'}
+            </p>
             <h2 className="font-display text-3xl sm:text-5xl font-bold text-white leading-[1.03] mb-3">
               Desafio 21 Dias com Chia
             </h2>

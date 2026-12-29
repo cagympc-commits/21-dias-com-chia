@@ -1,5 +1,6 @@
 import { ArrowRight, Check } from 'lucide-react';
 import { ASSETS, PHASE_BREAKDOWN, TESTIMONIALS } from '../data/quizSteps';
+import { TOTAL_STEPS } from '../utils/quizLogic';
 import { ResilientImage } from './ResilientImage';
 import { SocialProofMarquee } from './SocialProofMarquee';
 
@@ -15,7 +16,7 @@ export function LandingHero({ onStartQuiz }: LandingHeroProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
           <div className="lg:col-span-6 flex flex-col justify-center">
             <p className="text-xs sm:text-sm font-medium text-[#1B7A43] mb-3">
-              Avaliação rápida em 10 etapas · Para homens e mulheres
+              Avaliação rápida em {TOTAL_STEPS} etapas · Para homens e mulheres
             </p>
             <h1
               className="font-display font-bold tracking-tight text-[#11261B] leading-[1.03] mb-4"
@@ -24,9 +25,9 @@ export function LandingHero({ onStartQuiz }: LandingHeroProps) {
               Chega de passar fome para perder a barriga. Descubra como secar nos próximos 21 dias com chia.
             </h1>
             <p className="text-base text-[#495D51] leading-relaxed max-w-xl mb-6">
-              Responda 10 perguntas diretas sobre seu peso, água diária e maior sabotador. Em menos de 2 minutos você
-              recebe seu diagnóstico nutricional completo e o protocolo exato para desinchar, travar a compulsão e
-              destravar a queima.
+              Responda {TOTAL_STEPS} perguntas diretas sobre seu perfil, sono, intestino, peso e água diária. Em menos
+              de 2 minutos você recebe seu diagnóstico nutricional completo e o protocolo exato para desinchar, travar a
+              compulsão e destravar a queima.
             </p>
 
             <div className="flex flex-col sm:flex-row sm:items-center gap-4">
@@ -56,7 +57,7 @@ export function LandingHero({ onStartQuiz }: LandingHeroProps) {
         {/* Full-width 4-column metric strip below hero split */}
         <div className="mt-8 pt-6 border-t border-[#D6DFD2] grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
           <div>
-            <p className="font-display text-3xl sm:text-4xl font-bold text-[#11261B] tabular-nums">10 etapas</p>
+            <p className="font-display text-3xl sm:text-4xl font-bold text-[#11261B] tabular-nums">{TOTAL_STEPS} etapas</p>
             <p className="text-xs sm:text-sm text-[#495D51] mt-1">Perguntas objetivas e personalizadas</p>
           </div>
           <div>
@@ -167,8 +168,8 @@ export function LandingHero({ onStartQuiz }: LandingHeroProps) {
           Daqui a 21 dias você vai desejar ter começado hoje.
         </h2>
         <p className="text-base text-[#495D51] max-w-xl mx-auto mb-8">
-          Responda as 10 perguntas agora e veja quanto você pode eliminar seguindo um plano real para o seu peso, seu
-          consumo de água e sua rotina.
+          Responda as {TOTAL_STEPS} perguntas agora e veja quanto você pode eliminar seguindo um plano real para o seu
+          peso, seu sono, seu intestino e sua rotina.
         </p>
 
         <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-[#11261B] mb-8">
@@ -191,7 +192,7 @@ export function LandingHero({ onStartQuiz }: LandingHeroProps) {
           onClick={() => onStartQuiz()}
           className="inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-semibold text-white bg-[#C44012] hover:bg-[#A3330C] rounded-md transition-colors cursor-pointer whitespace-nowrap min-h-[52px]"
         >
-          <span>Fazer o quiz de 10 etapas agora</span>
+          <span>Fazer o quiz de {TOTAL_STEPS} etapas agora</span>
           <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
         </button>
       </section>
