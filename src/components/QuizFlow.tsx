@@ -87,7 +87,6 @@ export function QuizFlow({
     Number.isFinite(parsedHeight) &&
     parsedHeight >= 130 &&
     parsedHeight <= 230;
-  const liveBmi = hasValidMetrics ? classifyBMI(calculateBMI(parsedWeight, parsedHeight)) : null;
   const liveWater =
     Number.isFinite(parsedWeight) && parsedWeight >= 35 && parsedWeight <= 250
       ? calculateDailyWaterLiters(parsedWeight, answers.lifestyle)
@@ -365,13 +364,9 @@ export function QuizFlow({
     case 4: {
       kicker = `Etapa 4 de ${TOTAL_STEPS} · Medidas atuais`;
       title = 'Sem mentir para a balança: qual é o seu peso e altura hoje?';
-      subtitle =
-        'Arraste as barras, use os botões − e + ou clique no número para digitar. Seu IMC e sua meta de água atualizam na hora.';
-      const bmiPinPercent = liveBmi
-        ? Math.min(Math.max(((liveBmi.value - 15) / 25) * 100, 2), 98)
-        : 0;
+      subtitle = 'Arraste as barras, use os botões − e + ou clique no número para digitar.';
       content = (
-        <div className="bg-white border border-[#D6DFD2] rounded-2xl p-5 sm:p-7 space-y-5">
+        <div className="bg-white border border-[#D6DFD2] rounded-2xl p-5 sm:p-7">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
             <div>
               <BodyMeasurePicker
@@ -414,57 +409,6 @@ export function QuizFlow({
               {renderError('heightCm')}
             </div>
           </div>
-
-          {liveBmi ? (
-            <div className="bg-[#EDF2EA] border border-[#D6DFD2] rounded-xl p-5 sm:p-6 space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                <div>
-                  <p className="text-xs font-medium text-[#495D51]">Leitura imediata do seu IMC</p>
-                  <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 mt-0.5">
-                    <span className="font-display text-4xl font-bold text-[#11261B] tabular-nums leading-none">
-                      {formatKg(liveBmi.value)}
-                    </span>
-                    <span className="text-sm font-semibold text-[#C44012]">{liveBmi.label}</span>
-                  </div>
-                </div>
-                {liveWater !== null && (
-                  <div className="sm:text-right shrink-0">
-                    <p className="text-xs text-[#495D51]">Base de água diária</p>
-                    <p className="font-display text-3xl font-bold text-[#1B7A43] tabular-nums leading-none mt-0.5">
-                      {formatLiters(liveWater)} L/dia
-                    </p>
-                  </div>
-                )}
-              </div>
-
-              {/* Dynamic IMC scale bar */}
-              <div>
-                <div className="relative h-3 rounded-full overflow-visible flex">
-                  <div className="h-full w-[14%] bg-[#6FA3C7] rounded-l-full" />
-                  <div className="h-full w-[26%] bg-[#1B7A43]" />
-                  <div className="h-full w-[20%] bg-[#D9822B]" />
-                  <div className="h-full w-[40%] bg-[#C44012] rounded-r-full" />
-                  <span
-                    aria-hidden="true"
-                    className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-white border-[3px] border-[#11261B] shadow-md transition-all duration-150 ease-out"
-                    style={{ left: `${bmiPinPercent}%` }}
-                  />
-                </div>
-                <div className="flex justify-between text-[11px] font-medium text-[#495D51] mt-2 tabular-nums">
-                  <span>Abaixo</span>
-                  <span>Adequado</span>
-                  <span>Sobrepeso</span>
-                  <span>Obesidade</span>
-                </div>
-              </div>
-
-              <p className="text-sm text-[#495D51] leading-relaxed">{liveBmi.message}</p>
-            </div>
-          ) : (
-            <p className="text-xs text-[#495D51] pt-3 border-t border-[#EDF2EA]">
-              Ajuste peso em quilos e altura em centímetros para ver seu IMC e meta de água na hora.
-            </p>
-          )}
         </div>
       );
       break;
