@@ -40,7 +40,7 @@ export function Header({ view, step, onReset, onGoHome }: HeaderProps) {
       view === 'analyzing'
         ? 1
         : view === 'video'
-        ? (TOTAL_STEPS - 1) / TOTAL_STEPS
+        ? 0.04
         : Math.min(Math.max(step, 1), TOTAL_STEPS) / TOTAL_STEPS;
     return (
       <header className="sticky top-0 z-30 bg-[#F6F8F4]/95 backdrop-blur-sm border-b border-[#D6DFD2]">
@@ -57,7 +57,7 @@ export function Header({ view, step, onReset, onGoHome }: HeaderProps) {
             {view === 'analyzing'
               ? 'Processando respostas'
               : view === 'video'
-              ? `Antes da etapa ${TOTAL_STEPS}`
+              ? 'Antes de começar'
               : `Etapa ${step} de ${TOTAL_STEPS}`}
           </span>
 

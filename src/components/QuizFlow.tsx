@@ -323,11 +323,6 @@ export function QuizFlow({
             }}
             className="w-full px-4 py-3.5 text-lg font-medium text-[#11261B] bg-[#F6F8F4] border border-[#D6DFD2] rounded-xl focus:outline-none focus:border-[#1B7A43] focus:ring-2 focus:ring-[#1B7A43]/20 transition-colors"
           />
-          {firstName && (
-            <p className="mt-3 text-sm text-[#1B7A43] font-medium">
-              Seu diagnóstico final será personalizado para {firstName}.
-            </p>
-          )}
           {renderError('name')}
         </div>
       );

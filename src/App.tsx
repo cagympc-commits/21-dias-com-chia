@@ -71,10 +71,11 @@ export default function App() {
     if (presetGender) {
       setAnswers((prev) => ({ ...prev, gender: presetGender }));
       setStep(2);
+      setView('quiz');
     } else {
       setStep(1);
+      setView('video');
     }
-    setView('quiz');
   }, []);
 
   const handleUpdateAnswers = useCallback((patch: Partial<QuizAnswers>) => {
@@ -93,28 +94,16 @@ export default function App() {
     setView('landing');
   }, []);
 
-  const handleStepChange = useCallback(
-    (nextStep: number) => {
-      const videoAfterStep = TOTAL_STEPS - 1;
-      if (
-        (step === videoAfterStep && nextStep === TOTAL_STEPS) ||
-        (step === TOTAL_STEPS && nextStep === videoAfterStep)
-      ) {
-        setView('video');
-        return;
-      }
-      setStep(nextStep);
-    },
-    [step]
-  );
+  const handleStepChange = useCallback((nextStep: number) => {
+    setStep(nextStep);
+  }, []);
 
   const handleVideoBack = useCallback(() => {
-    setStep(TOTAL_STEPS - 1);
-    setView('quiz');
+    setView('landing');
   }, []);
 
   const handleVideoContinue = useCallback(() => {
-    setStep(TOTAL_STEPS);
+    setStep(1);
     setView('quiz');
   }, []);
 

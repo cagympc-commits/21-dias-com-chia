@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { ArrowLeft, ArrowRight, ExternalLink, Instagram, Play } from 'lucide-react';
-import { TOTAL_STEPS } from '../utils/quizLogic';
 
 const VIDEO_URL = 'https://u.pone.rs/fhdmmooz.mp4';
 const AVATAR_URL = 'https://u.pone.rs/lljaadpx.jpg';
@@ -22,22 +21,22 @@ export function ExpertVideoScreen({ onBack, onContinue }: ExpertVideoScreenProps
     <main className="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
       <div className="animate-step-enter">
         <div className="flex items-center justify-between gap-4 text-xs sm:text-sm text-[#495D51] mb-3 tabular-nums">
-          <span className="font-semibold text-[#1B7A43]">Antes da última etapa · Vídeo especial</span>
-          <span>{Math.round(((TOTAL_STEPS - 1) / TOTAL_STEPS) * 100)}% concluído</span>
+          <span className="font-semibold text-[#1B7A43]">Antes de começar · Vídeo rápido</span>
+          <span>Início do quiz</span>
         </div>
 
         <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#11261B] leading-[1.04] mb-3">
-          Assista ao que Gabriel Meireles explica sobre a chia
+          Veja o que a semente de chia faz com o seu corpo
         </h1>
         <p className="text-sm sm:text-base text-[#495D51] leading-relaxed mb-6 max-w-2xl">
-          Dê o play antes de definir sua meta final e gerar seu diagnóstico de 21 dias.
+          Dê o play para entender como a chia age no seu organismo antes de responder às perguntas da avaliação.
         </p>
 
         <div className="bg-white border border-[#D6DFD2] rounded-2xl p-4 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-[#E1E8DD]">
             <div>
               <p className="text-base font-bold text-[#11261B] leading-tight">Gabriel Meireles</p>
-              <p className="text-xs text-[#495D51] mt-0.5">Falando sobre a chia na rotina</p>
+              <p className="text-xs text-[#495D51] mt-0.5">Explicando como a chia age no corpo</p>
             </div>
             <a
               href={INSTAGRAM_URL}
@@ -64,7 +63,7 @@ export function ExpertVideoScreen({ onBack, onContinue }: ExpertVideoScreenProps
                 <Play className="w-5 h-5" aria-hidden="true" />
               </div>
               <p className="text-sm text-[#495D51] max-w-sm mx-auto">
-                Não foi possível reproduzir o vídeo aqui agora. Você pode abri-lo diretamente ou avançar para a última etapa.
+                Não foi possível reproduzir o vídeo aqui agora. Você pode abri-lo diretamente ou iniciar o quiz.
               </p>
               <a
                 href={VIDEO_URL}
@@ -95,7 +94,7 @@ export function ExpertVideoScreen({ onBack, onContinue }: ExpertVideoScreenProps
                 }}
                 onPlay={() => setHasPlayed(true)}
                 onError={() => setVideoError(true)}
-                aria-label="Vídeo de Gabriel Meireles (@ga.meireles) falando sobre a chia"
+                aria-label="Vídeo de Gabriel Meireles (@ga.meireles) mostrando o que a semente de chia faz com o seu corpo"
                 className="block w-full max-h-[70vh] object-contain bg-[#11261B]"
               >
                 Seu navegador não suporta a reprodução deste vídeo.{' '}
@@ -123,12 +122,12 @@ export function ExpertVideoScreen({ onBack, onContinue }: ExpertVideoScreenProps
               onClick={onContinue}
               className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm sm:text-base font-semibold text-white bg-[#1B7A43] hover:bg-[#145F33] rounded-md transition-colors cursor-pointer min-h-[48px] whitespace-nowrap animate-step-enter"
             >
-              <span>Próxima etapa</span>
+              <span>Começar o quiz</span>
               <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
             </button>
           ) : (
             <p className="text-xs sm:text-sm text-[#495D51] text-right">
-              Aperte play no vídeo para liberar a próxima etapa
+              Aperte play no vídeo para liberar o início do quiz
             </p>
           )}
         </div>
