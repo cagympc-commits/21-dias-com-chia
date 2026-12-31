@@ -1,6 +1,4 @@
-import { useState } from 'react';
-import { ArrowRight, Check, ChevronDown, ShieldCheck } from 'lucide-react';
-import { FAQ_ITEMS } from '../data/quizSteps';
+import { ArrowRight, Check, ShieldCheck } from 'lucide-react';
 import {
   formatKg,
   formatLiters,
@@ -19,7 +17,6 @@ interface ResultsViewProps {
 const CHECKOUT_URL = 'https://ggcheckout.app/checkout/v2/IY5kTS35vRReDFOtAFEhLq';
 
 export function ResultsView({ diagnosis }: ResultsViewProps) {
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
     <main className="animate-step-enter">
@@ -172,35 +169,6 @@ export function ResultsView({ diagnosis }: ResultsViewProps) {
               <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
             </a>
           </div>
-        </div>
-      </section>
-
-      {/* FAQ Accordion */}
-      <section id="duvidas-resultado" className="max-w-4xl mx-auto px-4 sm:px-6 py-16">
-        <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#11261B] mb-6">Perguntas diretas</h2>
-        <div className="divide-y divide-[#D6DFD2] border-t border-b border-[#D6DFD2]">
-          {FAQ_ITEMS.map((item, idx) => {
-            const expanded = openFaq === idx;
-            return (
-              <div key={item.question}>
-                <button
-                  type="button"
-                  aria-expanded={expanded}
-                  onClick={() => setOpenFaq(expanded ? null : idx)}
-                  className="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer min-h-[56px]"
-                >
-                  <span className="text-base font-semibold text-[#11261B]">{item.question}</span>
-                  <ChevronDown
-                    className={`w-5 h-5 text-[#495D51] shrink-0 transition-transform duration-200 ${
-                      expanded ? 'rotate-180' : ''
-                    }`}
-                    aria-hidden="true"
-                  />
-                </button>
-                {expanded && <p className="pb-5 text-sm sm:text-base text-[#495D51] leading-relaxed">{item.answer}</p>}
-              </div>
-            );
-          })}
         </div>
       </section>
     </main>
