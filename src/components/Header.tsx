@@ -125,8 +125,8 @@ export function Header({ view, step, onReset, onGoHome }: HeaderProps) {
             <a href="#projecao" className="hover:text-[#11261B] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">
               Projeção
             </a>
-            <a href="#seu-ritual" className="hover:text-[#11261B] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">
-              Seu ritual
+            <a href="#liberar-protocolo" className="hover:text-[#11261B] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0">
+              Oferta
             </a>
           </nav>
         )}
