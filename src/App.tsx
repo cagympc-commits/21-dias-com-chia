@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AnalyzingScreen } from './components/AnalyzingScreen';
 import { ExpertVideoScreen } from './components/ExpertVideoScreen';
-import { Header } from './components/Header';
+import { BrandTitle, Header } from './components/Header';
 import { LandingHero } from './components/LandingHero';
 import { QuizFlow } from './components/QuizFlow';
 import { ResultsView } from './components/ResultsView';
@@ -158,6 +158,21 @@ export default function App() {
           />
         )}
       </div>
+
+      <footer className="border-t border-[#D6DFD2] bg-[#F6F8F4]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={handleGoHome}
+            className="cursor-pointer whitespace-nowrap shrink-0"
+          >
+            <BrandTitle compact />
+          </button>
+          <p className="text-xs text-[#495D51] text-center sm:text-right">
+            © {new Date().getFullYear()} 21 Dias com Chia. Todos os direitos reservados.
+          </p>
+        </div>
+      </footer>
     </div>
   );
 }

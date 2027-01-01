@@ -107,25 +107,48 @@ export function ResultsView({ diagnosis }: ResultsViewProps) {
       {/* Primary Aggressive Offer Card */}
       <section id="liberar-protocolo" className="scroll-mt-20 max-w-5xl mx-auto px-4 sm:px-6 pb-16">
         <div className="bg-[#11261B] text-[#F6F8F4] rounded-2xl p-6 sm:p-10">
-          <p className="text-xs font-semibold text-[#7AD39B] mb-2">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#7AD39B] mb-2">
             {diagnosis.firstName
-              ? `Guia personalizado de ${diagnosis.firstName} · Pronto para envio`
-              : 'Guia personalizado · Pronto para envio'}
+              ? `Condição especial para ${diagnosis.firstName} · Vagas com bônus`
+              : 'Condição especial · Vagas com bônus'}
           </p>
           <h2 className="font-display text-3xl sm:text-5xl font-bold text-white leading-[1.02] mb-3">
-            Guia do Desafio 21 Dias com Chia + Planilha
+            Guia 21 Dias com Chia + Planilha + Bônus
           </h2>
           <p className="text-sm sm:text-base text-[#D3DDD6] leading-relaxed max-w-2xl mb-7">
-            {diagnosis.firstName ? `${diagnosis.firstName}, pare de adiar.` : 'Pare de adiar.'} Você vai receber o{' '}
-            <strong className="text-white">Guia do Desafio 21 Dias com Chia + planilha completa</strong>, enviados
-            direto no seu <strong className="text-white">WhatsApp e no seu e-mail</strong>. Cada guia é montado de
-            forma personalizada conforme a sua avaliação.
+            {diagnosis.firstName
+              ? `${diagnosis.firstName}, pare de tentar ${diagnosis.gender === 'mulher' ? 'sozinha' : 'sozinho'}.`
+              : `Pare de tentar ${diagnosis.gender === 'mulher' ? 'sozinha' : 'sozinho'}.`}{' '}
+            Você leva o <strong className="text-white">Guia do Desafio 21 Dias com Chia + planilha completa</strong>{' '}
+            (personalizado conforme a sua avaliação e enviado no seu{' '}
+            <strong className="text-white">WhatsApp e e-mail</strong>), mais comunidade ativa, acompanhamento real e
+            uma <strong className="text-white">consulta grátis com nutricionista</strong>.
           </p>
 
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 text-sm text-[#EDF2EA] mb-8">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3.5 text-sm text-[#EDF2EA] mb-8">
             <li className="flex items-start gap-2.5">
               <Check className="w-4 h-4 text-[#7AD39B] shrink-0 mt-0.5" aria-hidden="true" />
-              <span>Guia personalizado + planilha de acompanhamento de 21 dias</span>
+              <span>
+                <strong className="text-white">Guia personalizado + planilha</strong> de 21 dias conforme sua avaliação
+              </span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <Check className="w-4 h-4 text-[#7AD39B] shrink-0 mt-0.5" aria-hidden="true" />
+              <span>
+                <strong className="text-white">Comunidade no WhatsApp</strong> com mais de 500 pessoas ativas
+              </span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <Check className="w-4 h-4 text-[#7AD39B] shrink-0 mt-0.5" aria-hidden="true" />
+              <span>
+                <strong className="text-white">Acompanhamento completo</strong> durante todos os 21 dias
+              </span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <Check className="w-4 h-4 text-[#7AD39B] shrink-0 mt-0.5" aria-hidden="true" />
+              <span>
+                <strong className="text-white">1 consulta grátis com nutricionista</strong> inclusa como bônus
+              </span>
             </li>
             <li className="flex items-start gap-2.5">
               <Check className="w-4 h-4 text-[#7AD39B] shrink-0 mt-0.5" aria-hidden="true" />
@@ -133,24 +156,25 @@ export function ResultsView({ diagnosis }: ResultsViewProps) {
             </li>
             <li className="flex items-start gap-2.5">
               <Check className="w-4 h-4 text-[#7AD39B] shrink-0 mt-0.5" aria-hidden="true" />
-              <span>Meta diária calibrada: {formatLiters(diagnosis.dailyWaterTargetLiters)} L de água</span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <Check className="w-4 h-4 text-[#7AD39B] shrink-0 mt-0.5" aria-hidden="true" />
-              <span>Foco direto em: {diagnosis.selectedGoalsLabels.join(', ')}</span>
+              <span>
+                Meta calibrada ({formatLiters(diagnosis.dailyWaterTargetLiters)} L/dia) ·{' '}
+                {diagnosis.selectedGoalsLabels.join(', ')}
+              </span>
             </li>
           </ul>
 
           <div className="pt-7 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div>
-              <p className="text-xs font-medium text-[#D3DDD6] mb-1.5">Pagamento único · Sem mensalidade</p>
+              <p className="text-xs font-medium text-[#7AD39B] mb-1.5">
+                Pagamento único · Sem mensalidade · Economize R$ 90,00
+              </p>
               <p className="text-sm font-medium text-[#A8B8AE] tabular-nums mb-0.5">
-                De <span className="line-through decoration-[#C44012] decoration-2">R$ 97,90</span> por
+                De <span className="line-through decoration-[#C44012] decoration-2">R$ 129,90</span> por
               </p>
               <div className="flex items-baseline gap-2">
                 <span className="text-xl font-semibold text-[#7AD39B]">R$</span>
                 <span className="font-display text-5xl sm:text-6xl font-bold text-white tabular-nums leading-none">
-                  19,90
+                  39,90
                 </span>
               </div>
               <p className="mt-2.5 inline-flex items-center gap-1.5 text-xs text-[#D3DDD6]">

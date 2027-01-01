@@ -80,10 +80,10 @@ export function LandingHero({ onStartQuiz }: LandingHeroProps) {
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="max-w-2xl mb-12">
             <p className="text-xs sm:text-sm font-medium text-[#7AD39B] mb-3">
-              Verdade nua e crua sobre emagrecimento
+              Por que a maioria desiste
             </p>
             <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight leading-[1.05] text-white">
-              Você não falha por falta de vergonha na cara. Você falha porque entra na briga com fome.
+              O problema não é falta de esforço. É tentar emagrecer passando fome.
             </h2>
           </div>
 
