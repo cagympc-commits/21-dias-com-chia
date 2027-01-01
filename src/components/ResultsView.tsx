@@ -202,7 +202,7 @@ export function ResultsView({ diagnosis }: ResultsViewProps) {
           <div className="pt-7 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div>
               <p className="text-xs font-medium text-[#7AD39B] mb-1.5">
-                Pagamento único · Sem mensalidade · Economize R$ 90,00
+                Pagamento único · Sem mensalidade · Economize R$ 100,00
               </p>
               <p className="text-sm font-medium text-[#A8B8AE] tabular-nums mb-0.5">
                 De <span className="line-through decoration-[#C44012] decoration-2">R$ 129,90</span> por
@@ -210,7 +210,7 @@ export function ResultsView({ diagnosis }: ResultsViewProps) {
               <div className="flex items-baseline gap-2">
                 <span className="text-xl font-semibold text-[#7AD39B]">R$</span>
                 <span className="font-display text-5xl sm:text-6xl font-bold text-white tabular-nums leading-none">
-                  39,90
+                  29,90
                 </span>
               </div>
               <p className="mt-2.5 inline-flex items-center gap-1.5 text-xs text-[#D3DDD6]">
