@@ -1,4 +1,4 @@
-import { ArrowRight, Check, ShieldCheck } from 'lucide-react';
+import { ArrowRight, CalendarCheck, Check, ShieldCheck, Stethoscope, Users } from 'lucide-react';
 import {
   formatKg,
   formatLiters,
@@ -125,36 +125,72 @@ export function ResultsView({ diagnosis }: ResultsViewProps) {
             uma <strong className="text-white">consulta grátis com nutricionista</strong>.
           </p>
 
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3.5 text-sm text-[#EDF2EA] mb-8">
-            <li className="flex items-start gap-2.5">
+          {/* High-visibility 3-column bonus highlights */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-7">
+            <div className="bg-[#1A3828] border border-[#3B7655] rounded-xl p-5 flex flex-col gap-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#1B7A43] text-white shrink-0">
+                  <Users className="w-5 h-5" aria-hidden="true" />
+                </span>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#7AD39B]">Incluso</span>
+              </div>
+              <div>
+                <h3 className="font-display text-2xl font-bold text-white leading-tight">
+                  Comunidade no WhatsApp
+                </h3>
+                <p className="text-sm text-[#D8E5DD] mt-1 leading-snug">
+                  Mais de <strong className="text-white">500 pessoas ativas</strong> todos os dias.
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-[#1A3828] border border-[#3B7655] rounded-xl p-5 flex flex-col gap-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#1B7A43] text-white shrink-0">
+                  <CalendarCheck className="w-5 h-5" aria-hidden="true" />
+                </span>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#7AD39B]">21 dias</span>
+              </div>
+              <div>
+                <h3 className="font-display text-2xl font-bold text-white leading-tight">
+                  Acompanhamento completo
+                </h3>
+                <p className="text-sm text-[#D8E5DD] mt-1 leading-snug">
+                  Suporte durante <strong className="text-white">todos os 21 dias</strong> do desafio.
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-[#232D1B] border border-[#C44012] rounded-xl p-5 flex flex-col gap-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#C44012] text-white shrink-0">
+                  <Stethoscope className="w-5 h-5" aria-hidden="true" />
+                </span>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#FF9B73]">Bônus grátis</span>
+              </div>
+              <div>
+                <h3 className="font-display text-2xl font-bold text-white leading-tight">
+                  1 consulta grátis com nutricionista
+                </h3>
+                <p className="text-sm text-[#E5EADF] mt-1 leading-snug">
+                  Inclusa <strong className="text-white">sem custo extra</strong> para ajustar seu plano.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <ul className="grid grid-cols-1 sm:grid-cols-3 gap-x-6 gap-y-3 text-sm text-[#EDF2EA] mb-8">
+            <li className="flex items-start gap-2">
               <Check className="w-4 h-4 text-[#7AD39B] shrink-0 mt-0.5" aria-hidden="true" />
               <span>
-                <strong className="text-white">Guia personalizado + planilha</strong> de 21 dias conforme sua avaliação
+                <strong className="text-white">Guia personalizado + planilha</strong> conforme sua avaliação
               </span>
             </li>
-            <li className="flex items-start gap-2.5">
+            <li className="flex items-start gap-2">
               <Check className="w-4 h-4 text-[#7AD39B] shrink-0 mt-0.5" aria-hidden="true" />
-              <span>
-                <strong className="text-white">Comunidade no WhatsApp</strong> com mais de 500 pessoas ativas
-              </span>
+              <span>Envio imediato pelo WhatsApp e e-mail</span>
             </li>
-            <li className="flex items-start gap-2.5">
-              <Check className="w-4 h-4 text-[#7AD39B] shrink-0 mt-0.5" aria-hidden="true" />
-              <span>
-                <strong className="text-white">Acompanhamento completo</strong> durante todos os 21 dias
-              </span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <Check className="w-4 h-4 text-[#7AD39B] shrink-0 mt-0.5" aria-hidden="true" />
-              <span>
-                <strong className="text-white">1 consulta grátis com nutricionista</strong> inclusa como bônus
-              </span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <Check className="w-4 h-4 text-[#7AD39B] shrink-0 mt-0.5" aria-hidden="true" />
-              <span>Envio imediato pelo WhatsApp e pelo e-mail</span>
-            </li>
-            <li className="flex items-start gap-2.5">
+            <li className="flex items-start gap-2">
               <Check className="w-4 h-4 text-[#7AD39B] shrink-0 mt-0.5" aria-hidden="true" />
               <span>
                 Meta calibrada ({formatLiters(diagnosis.dailyWaterTargetLiters)} L/dia) ·{' '}
